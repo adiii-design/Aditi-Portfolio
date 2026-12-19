@@ -1,8 +1,8 @@
-export const skillsData = [
+export const skillCategoriesData = [
   {
-    id: 'programming-languages',
+    id: 'programming',
+    number: '01',
     title: 'Programming Languages',
-    categoryIcon: 'code',
     items: [
       { name: 'C', iconKey: 'c' },
       { name: 'Python', iconKey: 'python' },
@@ -10,51 +10,48 @@ export const skillsData = [
     ],
   },
   {
-    id: 'frontend-development',
+    id: 'frontend',
+    number: '02',
     title: 'Frontend Development',
-    categoryIcon: 'layout',
     items: [
-      { name: 'HTML5', iconKey: 'html5' },
-      { name: 'CSS3', iconKey: 'css3' },
-      { name: 'React.js', iconKey: 'react' },
+      { name: 'HTML', iconKey: 'html5' },
+      { name: 'CSS', iconKey: 'css3' },
     ],
   },
   {
-    id: 'backend-development',
+    id: 'backend',
+    number: '03',
     title: 'Backend Development',
-    categoryIcon: 'server',
     items: [
-      { name: 'Python', iconKey: 'python' },
+      { name: 'Node.js', iconKey: 'nodejs' },
+      { name: 'Express.js', iconKey: 'express' },
       { name: 'Flask', iconKey: 'flask' },
     ],
   },
   {
     id: 'databases',
+    number: '04',
     title: 'Databases',
-    categoryIcon: 'database',
-    items: [
-      { name: 'PostgreSQL', iconKey: 'postgresql' },
-      { name: 'MongoDB', iconKey: 'mongodb' },
-    ],
+    items: [{ name: 'MongoDB', iconKey: 'mongodb' }],
   },
   {
     id: 'developer-tools',
-    title: 'Developer Tools',
-    categoryIcon: 'wrench',
+    number: '05',
+    title: 'Development Tools',
     items: [
       { name: 'Git', iconKey: 'git' },
       { name: 'GitHub', iconKey: 'github' },
-      { name: 'Visual Studio Code', iconKey: 'vscode' },
+      { name: 'VS Code', iconKey: 'vscode' },
     ],
   },
   {
     id: 'core-concepts',
+    number: '06',
     title: 'Core Concepts',
-    categoryIcon: 'cpu',
     items: [
-      { name: 'Data Structures and Algorithms', iconKey: 'dsa' },
+      { name: 'Data Structures', iconKey: 'dsa' },
+      { name: 'Algorithms', iconKey: 'algo' },
       { name: 'Object-Oriented Programming', iconKey: 'oop' },
-      { name: 'Problem Solving', iconKey: 'problem-solving' },
     ],
   },
 ];

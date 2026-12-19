@@ -1,56 +1,61 @@
-import { useEffect, useRef, useState } from 'react';
-import { SectionHeading } from '../components/SectionHeading';
+import { motion } from 'motion/react';
 import { SkillCard } from '../components/SkillCard';
-import { skillsData } from '../data/skills';
+import { useMotionPreference } from '../context/MotionContext';
+import { skillCategoriesData } from '../data/skills';
+
+const BENTO_SPAN = {
+  programming: 'skills__slot--wide',
+  frontend: 'skills__slot--wide',
+  backend: 'skills__slot--standard',
+  databases: 'skills__slot--compact',
+  'developer-tools': 'skills__slot--standard',
+  'core-concepts': 'skills__slot--full',
+};
 
 export function Skills() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
-      return true;
-    }
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-
-  useEffect(() => {
-    if (isVisible) return undefined;
-    const element = sectionRef.current;
-    if (!element) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [isVisible]);
+  const { motionEnabled } = useMotionPreference();
 
   return (
     <section
-      ref={sectionRef}
       id="skills"
-      className={`section skills ${isVisible ? 'skills--visible' : ''}`}
+      className="skills"
       aria-labelledby="skills-heading"
     >
-      <div className="container">
-        <div className="skills__reveal">
-          <SectionHeading
-            id="skills-heading"
-            eyebrow="MY TECHNICAL EXPERTISE"
-            title="Skills & Technologies"
-            subtitle="Technologies and tools I explore and use to build practical digital solutions."
-          />
-        </div>
+      <div className="skills__ambient" aria-hidden="true" />
 
-        <div className="skills__grid">
-          {skillsData.map((category, index) => (
-            <SkillCard key={category.id} category={category} index={index} />
+      <div className="skills__inner">
+        <motion.header
+          className="skills__header"
+          initial={motionEnabled ? { opacity: 0, y: 18 } : false}
+          whileInView={motionEnabled ? { opacity: 1, y: 0 } : undefined}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="skills__eyebrow">03 / MY TOOLKIT</span>
+          <h2 id="skills-heading" className="skills__heading">
+            SKILLS &amp; <span className="skills__heading-grad">TECHNOLOGIES</span>
+          </h2>
+          <p className="skills__subtitle">
+            Technologies and concepts I explore and use to build practical solutions.
+          </p>
+        </motion.header>
+
+        <div className="skills__bento">
+          {skillCategoriesData.map((category, index) => (
+            <motion.div
+              key={category.id}
+              className={BENTO_SPAN[category.id] || 'skills__slot--standard'}
+              initial={motionEnabled ? { opacity: 0, y: 20 } : false}
+              whileInView={motionEnabled ? { opacity: 1, y: 0 } : undefined}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: index * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <SkillCard category={category} />
+            </motion.div>
           ))}
         </div>
       </div>

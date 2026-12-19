@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Animations & Subtle Motion — Aditi Khandu Sasane Portfolio
+   Animations & Reduced Motion — Aditi Khandu Sasane Portfolio
    ========================================================================== */
 
 @keyframes fadeInUp {
@@ -27,7 +27,7 @@
 @keyframes fadeInScale {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(12px);
+    transform: scale(0.97) translateY(12px);
   }
   to {
     opacity: 1;
@@ -35,33 +35,13 @@
   }
 }
 
-@keyframes heroFloat {
+@keyframes subtleFloat {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes heroOrbFloat {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(24px, 18px) scale(1.06);
-  }
-}
-
-@keyframes heroOrbFloatReverse {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-24px, -16px) scale(1.05);
+    transform: translateY(-5px);
   }
 }
 
@@ -71,44 +51,39 @@
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in-scale {
-  animation: fadeInScale 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-delay-1 {
-  animation-delay: 80ms;
-}
-
-.animate-delay-2 {
-  animation-delay: 160ms;
-}
-
-.animate-delay-3 {
-  animation-delay: 240ms;
-}
-
-.animate-delay-4 {
-  animation-delay: 320ms;
-}
-
-.animate-delay-5 {
-  animation-delay: 400ms;
-}
-
-.animate-delay-6 {
-  animation-delay: 480ms;
-}
+.animate-delay-1 { animation-delay: 80ms; }
+.animate-delay-2 { animation-delay: 160ms; }
+.animate-delay-3 { animation-delay: 240ms; }
+.animate-delay-4 { animation-delay: 320ms; }
+.animate-delay-5 { animation-delay: 400ms; }
 
 .navbar__mobile--open {
-  animation: fadeInDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Certificates Section — Dark Futuristic Achievement Cards
+   ========================================================================== */
+
+.certificates {
+  position: relative;
+  background-color: #050711;
+  color: #f8fafc;
+  padding-block: clamp(5rem, 9vw, 8rem);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  scroll-margin-top: var(--navbar-height);
+  overflow: hidden;
+}
+
+.certificates__ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 24% 35%, rgba(6, 182, 212, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 76% 65%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.certificates__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.certificates__header {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.certificates__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #06b6d4;
+  margin-bottom: 0.75rem;
+}
+
+.certificates__heading {
+  font-family: 'Barlow Condensed', var(--font-display);
+  font-size: clamp(2.9rem, 5.8vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  margin-bottom: 0.85rem;
+}
+
+.certificates__heading-grad {
+  background: linear-gradient(120deg, #8b5cf6 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.certificates__subtitle {
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  color: #a1a1aa;
+  max-width: 58ch;
+}
+
+.certificates__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 440px));
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.certificate-card__wrap {
+  display: flex;
+  height: 100%;
+}
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background-color: rgba(10, 13, 25, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.certificate-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 92, 246, 0.18);
+}
+
+.certificate-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.65rem;
+}
+
+.certificate-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.18);
+}
+
+.certificate-card__issuer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.certificate-card__issuer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: #c4b5fd;
+}
+
+.certificate-card__issuer {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #c4b5fd;
+}
+
+.certificate-card__verified {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #67e8f9;
+}
+
+.certificate-card__title {
+  font-family: 'Barlow Condensed', var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  line-height: 1.12;
+  margin-bottom: 0.45rem;
+}
+
+.certificate-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  margin-bottom: 1.25rem;
+}
+
+.certificate-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.certificate-card__skill-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 6px;
+  background-color: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: #cbd5e1;
+}
+
+.certificate-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(139, 92, 246, 0.16);
+}
+
+.certificate-card__view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.68rem 1.35rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.certificate-card__view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.5);
+}
+
+.certificate-card__arrow {
+  transition: transform var(--transition-fast);
+}
+
+.certificate-card__view-btn:hover .certificate-card__arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 600px) {
+  .certificates {
+    padding-block: 4rem;
+  }
+
+  .certificates__inner {
+    padding-inline: 20px;
+  }
+
+  .certificates__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-card__view-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-card,
+  .certificate-card__view-btn,
+  .certificate-card__arrow {
+    transition: none;
+  }
+}
