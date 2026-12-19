@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-iota-sable-1zsywz5j8p.vercel.app/sitemap.xml
+Sitemap: https://aditi-portfolio.vercel.app/sitemap.xml
