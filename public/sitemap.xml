@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://aditisasane.dev/ with your actual live domain before submitting to search engines -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aditisasane.dev/</loc>
+    <loc>https://portfolio-iota-sable-1zsywz5j8p.vercel.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

@@ -162,7 +162,13 @@ This portfolio is configured as a static React + Vite single-page application an
    - **Install Command:** `npm install`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-4. Deploy to receive your live production URL.
+4. Deploy to receive your live production URL (currently `https://portfolio-iota-sable-1zsywz5j8p.vercel.app/`).
+
+### Google Search Console Sitemap Submission
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add a **URL prefix** property for `https://portfolio-iota-sable-1zsywz5j8p.vercel.app/`.
+2. Complete site ownership verification using the HTML tag or DNS method provided by Google Search Console.
+3. In the left sidebar, open **Sitemaps**, enter `sitemap.xml` (full URL: `https://portfolio-iota-sable-1zsywz5j8p.vercel.app/sitemap.xml`), and click **Submit**.
 
 ---
 
