@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Plus, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMotionPreference } from '../context/MotionContext';
@@ -18,6 +18,9 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const menuBtnRef = useRef(null);
+  const firstLinkRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,20 +60,34 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return undefined;
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
         setMenuOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    firstLinkRef.current?.focus();
     return () => {
       document.body.style.overflow = prevOverflow;
     };
@@ -82,7 +99,7 @@ export function Navbar() {
   };
 
   return (
-    <header className={`navbar-wrap ${isScrolled ? 'navbar-wrap--scrolled' : ''}`}>
+    <header ref={headerRef} className={`navbar-wrap ${isScrolled ? 'navbar-wrap--scrolled' : ''}`}>
       <div className="navbar">
         <a
           href="#home"
@@ -96,6 +113,7 @@ export function Navbar() {
 
         <div className="navbar__actions">
           <button
+            ref={menuBtnRef}
             type="button"
             className="navbar__menu-btn"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -123,15 +141,16 @@ export function Navbar() {
             <div className="container navbar__drawer-inner">
               <nav aria-label="Primary navigation" className="navbar__drawer-nav">
                 <ul className="navbar__drawer-list">
-                  {MENU_LINKS.map((link) => (
+                  {MENU_LINKS.map((link, index) => (
                     <li key={link.id}>
                       <a
+                        ref={index === 0 ? firstLinkRef : undefined}
                         href={`#${link.id}`}
                         className={`navbar__drawer-link ${
                           activeSection === link.id ? 'navbar__drawer-link--active' : ''
                         }`}
                         onClick={() => handleNavClick(link.id)}
-                        aria-current={activeSection === link.id ? 'page' : undefined}
+                        aria-current={activeSection === link.id ? 'location' : undefined}
                       >
                         {link.label}
                       </a>

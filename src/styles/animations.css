@@ -69,10 +69,6 @@
 .animate-delay-4 { animation-delay: 320ms; }
 .animate-delay-5 { animation-delay: 400ms; }
 
-.navbar__mobile--open {
-  animation: fadeInDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 html[data-motion='off'] {
   scroll-behavior: auto;
 }

@@ -62,15 +62,32 @@ export function LetterGlitch({
       };
     };
 
+    const parseColorToRgb = (value) => {
+      if (typeof value !== 'string') return null;
+      const rgbMatch = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i.exec(value);
+      if (rgbMatch) {
+        return {
+          r: parseInt(rgbMatch[1], 10),
+          g: parseInt(rgbMatch[2], 10),
+          b: parseInt(rgbMatch[3], 10),
+        };
+      }
+      return hexToRgb(value);
+    };
+
     const initLetters = (columns, rows) => {
       grid.current = { columns, rows };
       const total = columns * rows;
-      letters.current = Array.from({ length: total }, () => ({
-        char: getRandomChar(),
-        color: getRandomColor(),
-        targetColor: getRandomColor(),
-        colorProgress: 1,
-      }));
+      letters.current = Array.from({ length: total }, () => {
+        const initialColor = getRandomColor();
+        return {
+          char: getRandomChar(),
+          color: initialColor,
+          startColor: initialColor,
+          targetColor: getRandomColor(),
+          colorProgress: 1,
+        };
+      });
     };
 
     const drawLetters = () => {
@@ -125,6 +142,7 @@ export function LetterGlitch({
         const item = letters.current[index];
         if (!item) continue;
         item.char = getRandomChar();
+        item.startColor = item.color;
         item.targetColor = getRandomColor();
         if (!smooth) {
           item.color = item.targetColor;
@@ -140,8 +158,8 @@ export function LetterGlitch({
       letters.current.forEach((letter) => {
         if (letter.colorProgress < 1) {
           letter.colorProgress = Math.min(1, letter.colorProgress + 0.05);
-          const startRgb = hexToRgb(letter.color);
-          const endRgb = hexToRgb(letter.targetColor);
+          const startRgb = parseColorToRgb(letter.startColor);
+          const endRgb = parseColorToRgb(letter.targetColor);
           if (startRgb && endRgb) {
             letter.color = interpolateColor(startRgb, endRgb, letter.colorProgress);
             needsRedraw = true;

@@ -5,6 +5,7 @@ import { ProjectPreview } from './ProjectCard';
 import { GitHubIcon } from './SocialIcons';
 
 export function ProjectModal({ project, onClose }) {
+  const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
 
@@ -20,6 +21,26 @@ export function ProjectModal({ project, onClose }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab' && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -46,6 +67,7 @@ export function ProjectModal({ project, onClose }) {
       }}
     >
       <div
+        ref={modalRef}
         className="project-modal"
         role="dialog"
         aria-modal="true"

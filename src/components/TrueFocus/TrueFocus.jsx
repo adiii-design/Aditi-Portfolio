@@ -82,7 +82,7 @@ export function TrueFocus({
   });
 
   return (
-    <div
+    <span
       ref={containerRef}
       className={`true-focus ${className}`.trim()}
       style={{
@@ -125,7 +125,7 @@ export function TrueFocus({
       ))}
 
       {!reducedMotion && focusRect.width > 0 && (
-        <motion.div
+        <motion.span
           className="true-focus__frame"
           aria-hidden="true"
           animate={{
@@ -144,9 +144,9 @@ export function TrueFocus({
           <span className="true-focus__corner true-focus__corner--tr" />
           <span className="true-focus__corner true-focus__corner--bl" />
           <span className="true-focus__corner true-focus__corner--br" />
-        </motion.div>
+        </motion.span>
       )}
-    </div>
+    </span>
   );
 }
 

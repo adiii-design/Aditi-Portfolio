@@ -34,7 +34,7 @@ My technical interests include **C, Python, JavaScript, HTML, CSS, and full-stac
 - **Featured Projects:** Alternating showcase for **CivicLens AI** and **VenueVault**, including project previews and an accessible project details modal.
 - **Certificates Section:** Verified certificates (**Deloitte Data Analytics Job Simulation** and **Next-Gen AI Architect: Mastering LLMs, RAG and Agentic Workflows**) with **View Certificate** links opening the PDFs in a new tab.
 - **Contact & Footer:** Clean two-column connect section with direct **Email**, **GitHub**, and **LinkedIn** links, plus a minimal footer with a **Back to Top** button.
-- **Custom Browser Branding:** Custom `Aditi Khandu Sasane | Portfolio` tab title and matching dark-purple `AS` SVG/PNG favicons.
+- **Custom Browser Branding:** Custom `Aditi — Portfolio` tab title and matching dark-purple `AS` SVG/PNG favicons.
 - **Accessibility & Responsiveness:** Responsive layouts for desktop, tablet, and mobile, touch-adapted animations, semantic landmarks, and a navbar motion toggle (`prefers-reduced-motion` support).
 
 ---

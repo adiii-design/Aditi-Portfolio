@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import LetterGlitch from '../components/LetterGlitch/LetterGlitch';
 import { GitHubIcon, LinkedInIcon } from '../components/SocialIcons';
@@ -82,9 +82,9 @@ export function Hero() {
 
               <a href="#about" className="hero__cta-secondary">
                 <span className="hero__play-circle" aria-hidden="true">
-                  <Play size={10} fill="currentColor" />
+                  <ArrowDown size={12} />
                 </span>
-                <span>Watch Intro</span>
+                <span>About Me</span>
               </a>
             </div>
           </motion.div>
